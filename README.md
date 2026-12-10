@@ -8,11 +8,13 @@ This GIS portfolio project investigates the geographic distribution and density 
 
 The project is part of the Next Move Challenge and demonstrates practical GIS Analyst skills.
 
+
 ## Research Question
 
 Which districts in Vienna have the lowest grocery store density per square kilometre, and should therefore be prioritized for further retail location assessment?
 
 **Target audience:** Urban planners.
+
 
 ## Preliminary Map
 
@@ -21,6 +23,14 @@ Which districts in Vienna have the lowest grocery store density per square kilom
 *Figure 1: Preliminary spatial distribution of grocery store features across Vienna's 23 municipal districts.*
 
 Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0; Stadt Wien, [Bezirksgrenzen Wien](https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b), CC BY 4.0. Data extracted, transformed and visualized in QGIS.
+
+
+## Grocery Store Density Map
+
+![Grocery Store Density in Vienna, Austria](Vienna_Grocery_Density_Choropleth.png)
+
+*Figure 2: Geographic density of supermarkets and convenience stores across Vienna's 23 municipal districts, based on 1,457 mapped store locations. December 2026.*
+
 
 ## Data Sources
 
@@ -35,30 +45,127 @@ Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 - [Overpass Turbo](https://overpass-turbo.eu/)
 - [Vienna district boundaries](https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b)
 
+
 ## Methodology
 
-The primary analytical method is ranking districts by grocery store density per square kilometre.
+The primary analytical method is ranking municipal districts by grocery store density per square kilometre using point-in-polygon analysis in QGIS 3.44.16.
 
-Planned workflow:
+### 1. Data Acquisition
 
-1. Inspect and clean geospatial datasets.
-2. Verify coordinate reference systems and geometry.
-3. Count grocery stores within each district.
-4. Calculate grocery store density per square kilometre.
-5. Rank districts from lowest to highest density.
-6. Create and validate geographic visualizations.
+- Extracted supermarket and convenience store locations from OpenStreetMap using Overpass Turbo.
+- Selected features classified as `shop=supermarket` or `shop=convenience`.
+- Obtained official municipal district boundaries from the City of Vienna's open government data portal.
+- Imported both datasets into QGIS.
 
-## Planned Deliverables
+### 2. Data Preparation and Quality Control
+
+- Inspected attribute tables and spatial distribution.
+- Harmonized the coordinate reference systems using EPSG:31256 (MGI / Austria GK East).
+- Performed geometry validity checks.
+- Investigated potential duplicate records using geometry, store names and address attributes.
+- Manually verified potential duplicates through spatial comparison, distance measurements and local knowledge.
+- Removed two confirmed duplicate records.
+- Reduced the original dataset from 1,459 to 1,457 grocery store features.
+- Exported the cleaned point dataset as a GeoPackage.
+
+### 3. Spatial Analysis
+
+- Applied the QGIS Count Points in Polygon algorithm.
+- Counted grocery store locations within each of Vienna's 23 municipal districts.
+- Stored the results in the `NUMPOINTS` attribute.
+- Verified that the sum of district-level store counts matched the cleaned dataset of 1,457 features.
+
+### 4. Density Calculation
+
+Converted the existing district area attribute from square metres to square kilometres:
+
+`area_km2 = FLAECHE / 1000000.0`
+
+Calculated grocery store density for each district:
+
+`stores_per_km2 = NUMPOINTS / area_km2`
+
+Normalizing store counts by district area enables geographic density comparisons between districts of different sizes.
+
+### 5. District Ranking
+
+- Ranked all 23 districts by grocery store density in ascending order.
+- Assigned rank 1 to the district with the lowest density and rank 23 to the district with the highest density.
+- Stored the calculated ranking in the `density_rank` attribute.
+- Exported the analytical polygon dataset as a GeoPackage.
+
+### 6. Cartographic Visualization
+
+- Created a choropleth map using grocery stores per square kilometre.
+- Applied Natural Breaks (Jenks) classification with five classes.
+- Used a sequential blue colour scheme to represent density.
+- Labelled districts using their official municipal district numbers.
+- Created a custom horizontal bar chart using HTML and CSS within the QGIS print layout.
+- Integrated district names, proportional density bars and numerical density values.
+- Added a legend, scale bar, geographic north indicator, methodology and source attribution.
+- Exported and visually validated the final map.
+
+
+## Key Findings and Interpretation
+
+The spatial analysis identified substantial differences in grocery store density across Vienna's 23 municipal districts.
+
+### Summary Statistics
+
+| Indicator | Result |
+|---|---:|
+| Original grocery store features | 1,459 |
+| Confirmed duplicate records removed | 2 |
+| Cleaned grocery store locations | 1,457 |
+| Municipal districts analyzed | 23 |
+| Lowest density | 0.85 stores/km² |
+| Highest density | 27.98 stores/km² |
+
+### Districts with the Lowest Grocery Store Density
+
+| Density Rank | District Number | District | Grocery Stores per km² |
+|---:|---:|---|---:|
+| 1 | 13 | Hietzing | 0.85 |
+| 2 | 22 | Donaustadt | 1.21 |
+| 3 | 14 | Penzing | 1.66 |
+| 4 | 19 | Döbling | 1.76 |
+| 5 | 23 | Liesing | 1.87 |
+
+### Spatial Patterns
+
+- Grocery store density is generally higher in Vienna's compact inner-city districts.
+- Neubau (07) has the highest geographic grocery store density, followed by Mariahilf (06).
+- Outer districts generally exhibit lower grocery store densities.
+- Larger administrative areas containing forests, agricultural land and other non-residential areas may contribute to lower calculated densities.
+
+### Recommendation for Urban Planners
+
+Based on geographic grocery store density, Hietzing, Donaustadt, Penzing, Döbling and Liesing are initial candidates for further retail location assessment.
+
+However, low geographic density alone does not establish inadequate grocery store accessibility or unmet retail demand.
+
+Further assessment should incorporate population distribution, residential land use, walking accessibility and existing retail capacity before recommending specific locations for new grocery stores.
+
+### Conclusion
+
+The project demonstrates how open geospatial data, spatial analysis and cartographic visualization can support preliminary urban retail planning and evidence-based decision-making.
+
+
+## Project Deliverables
 
 - [x] Data acquisition
 - [x] Data import into QGIS
 - [x] Preliminary grocery store distribution map
-- [ ] Data quality checks
-- [ ] Spatial analysis
-- [ ] District density ranking
-- [ ] Choropleth map
+- [x] Data quality checks and duplicate removal
+- [x] Spatial analysis
+- [x] District density calculation and ranking
+- [x] Choropleth map
+- [x] Integrated horizontal density bar chart
 - [ ] Location-based heat map
-- [ ] Final results and interpretation
+- [x] Final results and interpretation of district density
+- [x] Methodology documentation
+- [x] Analytical limitations and data attribution
+
 
 ## Software and Tools
 
@@ -68,24 +175,36 @@ Planned workflow:
 - GitHub
 - ChatGPT for workflow guidance
 
+
 ## GIS Skills Demonstrated
 
 1. Create, edit and maintain geospatial data.
 2. Perform spatial analysis.
 3. Produce maps and geographic visualizations.
 
+
 ## Limitations
 
-The initial dataset contains 1,459 grocery store features, which have not yet been checked for duplicates or completeness.
+- **Dataset completeness:** The analysis relies on OpenStreetMap data, which may contain missing, outdated or incorrectly classified store locations.
 
-Grocery store density does not directly measure food accessibility, population demand or walking distances.
+- **Data quality:** The original dataset contained 1,459 grocery store features. Two confirmed duplicates were removed following attribute comparison, spatial verification and local knowledge, resulting in 1,457 features. Undetected duplicates may remain.
 
-The project identifies districts for further retail location assessment rather than definitive locations for new grocery stores.
+- **Store classification:** The analysis includes supermarkets (`shop=supermarket`) and convenience stores (`shop=convenience`). Other food retailers, such as bakeries, butcher shops and greengrocers, are excluded unless tagged within one of the included categories.
+
+- **Equal weighting:** All grocery store locations are weighted equally, regardless of store size, product variety, opening hours or customer capacity.
+
+- **Geographic density:** Grocery store density is calculated using the total administrative area of each municipal district. The analysis does not account for population distribution, residential land use or walking accessibility. Large areas of forest, agricultural land and other non-residential land can influence the calculated density.
+
+- **Interpretation:** Low geographic store density should not be interpreted as evidence of inadequate grocery store accessibility. The project identifies districts for further retail location assessment rather than definitive locations for new grocery stores.
+
+- **Static visualization:** The accompanying horizontal bar chart uses static values derived from the December 2026 spatial analysis and requires manual updating if the underlying dataset changes.
+  
 
 ## Data Licensing
 
 - OpenStreetMap: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - Stadt Wien: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 
 ## Author
 
