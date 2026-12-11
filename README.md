@@ -169,6 +169,20 @@ The spatial analysis identified substantial differences in grocery store density
 - Outer districts generally exhibit lower grocery store densities.
 - Larger administrative areas containing forests, agricultural land and other non-residential areas may contribute to lower calculated densities.
 
+### Land Use and Urban Morphology: Hietzing
+
+Hietzing's low geographic grocery store density may partly be explained by its land-use structure and urban morphology.
+
+Large non-residential areas, including the Lainzer Tiergarten and Schönbrunn Palace Park, contribute substantially to the district's administrative area.
+
+Furthermore, Hietzing's lower-density residential development, including single-family housing, contrasts with the compact perimeter-block development (*Blockrandbebauung*) characteristic of inner-city districts such as Neubau.
+
+These factors may contribute to differences in population density, grocery store distribution and retail demand.
+
+Consequently, low geographic grocery store density should not automatically be interpreted as inadequate grocery store accessibility or unmet retail demand.
+
+This interpretation is based on visual observation and local knowledge rather than a quantitative analysis of land use, housing typology or population density.
+
 ### Comparison of District Density and Local Store Concentration
 
 The choropleth map and location-based heat map reveal complementary aspects of Vienna's grocery store distribution.
