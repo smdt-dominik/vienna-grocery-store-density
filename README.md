@@ -135,7 +135,126 @@ Normalizing store counts by district area enables geographic density comparisons
 
 The heat map serves as a complementary visualization to the district-level density analysis, revealing local clustering patterns independently of administrative district averages.
 
+## Quality Assurance and Validation
 
+A systematic quality assurance process was conducted on December 11, 2026, to verify the consistency, accuracy and reliability of the spatial analysis. All checks were performed using QGIS 3.44.16.
+
+### 1. Feature Count Verification
+
+- Cleaned grocery store dataset: 1,457 point features.
+- Original municipal district boundaries: 23 polygon features.
+- Final analytical dataset: 23 polygon features.
+- Aggregated grocery store count across all districts: 1,457.
+- Difference between input and aggregated output counts: 0.
+
+The input and output counts are consistent, with all municipal districts retained throughout the analytical workflow.
+
+**Validation status: Passed.**
+
+### 2. Measurement Units and Calculation Accuracy
+
+The area conversion and grocery store density calculations were independently recalculated and compared with the stored analytical values for all 23 municipal districts.
+
+- District area: square kilometres (km²).
+- Grocery store density: stores per square kilometre (stores/km²).
+- Heat map smoothing radius: 750 metres.
+- Maximum absolute area conversion difference: less than 0.5 m² per district.
+- Maximum absolute density calculation difference: less than 0.0000005 stores/km².
+
+The observed differences are consistent with numerical rounding and do not meaningfully affect the analytical results or district rankings.
+
+**Validation status: Passed.**
+
+### 3. Coordinate Reference System
+
+The coordinate reference systems of the cleaned grocery store dataset, municipal district boundaries, final analytical dataset and QGIS project were individually verified.
+
+- Coordinate reference system: MGI / Austria GK East.
+- EPSG code: 31256.
+- Projection method: Transverse Mercator.
+- Measurement unit: metres.
+
+All analytical layers use a consistent projected coordinate reference system appropriate for the study area.
+
+**Validation status: Passed.**
+
+### 4. Data Completeness
+
+The completeness of essential analytical fields and selected descriptive attributes was assessed using the QGIS statistical summary tool.
+
+| Attribute | Missing values | Completeness |
+|---|---:|---:|
+| Store classification | 0 | 100% |
+| Store name | 14 | 99.04% |
+| Street name | 539 | 63.01% |
+| District store count | 0 | 100% |
+| District area | 0 | 100% |
+| Grocery store density | 0 | 100% |
+| District ranking | 0 | 100% |
+
+All 1,457 grocery store features belong to one of the two intended OpenStreetMap classifications: `shop=supermarket` or `shop=convenience`.
+
+Missing descriptive attributes do not directly prevent coordinate-based spatial analysis. However, they may restrict address-based verification and duplicate identification.
+
+A brief visual inspection supported by local knowledge revealed no obvious missing grocery store locations. Nevertheless, complete real-world coverage of the OpenStreetMap dataset cannot be guaranteed.
+
+**Validation status: Passed with documented limitations.**
+
+### 5. Analytical Results and Research Question
+
+The final district rankings were verified against the calculated grocery store density values. All 23 districts have unique and correctly ordered ranking values.
+
+The five districts with the lowest geographic grocery store density are:
+
+| Rank | Municipal district | Stores/km² |
+|---:|---|---:|
+| 1 | Hietzing | 0.85 |
+| 2 | Donaustadt | 1.21 |
+| 3 | Penzing | 1.66 |
+| 4 | Döbling | 1.76 |
+| 5 | Liesing | 1.87 |
+
+The results answer the research question and provide a basis for identifying districts requiring further retail location assessment.
+
+The interpretation explicitly acknowledges that geographic grocery store density alone does not establish inadequate accessibility or unmet retail demand.
+
+**Validation status: Passed.**
+
+### 6. External Reference Verification
+
+The total calculated administrative area of Vienna was compared with the official statistics published by the City of Vienna.
+
+| Indicator | Result |
+|---|---:|
+| Calculated area | 414.871 km² |
+| Official published area | 414.9 km² |
+| Absolute difference | 0.029 km² |
+| Relative difference | 0.007% |
+
+The calculated area matches the official published figure when rounded to one decimal place.
+
+This comparison supports the accuracy of the aggregated area values and measurement units. It does not independently verify the completeness or accuracy of the grocery store dataset.
+
+**Reference:** [City of Vienna — Statistics](https://www.wien.gv.at/en/administration/statistics)
+
+Accessed: December 11, 2026.
+
+**Validation status: Passed.**
+
+### Quality Assurance Summary
+
+| Validation check | Status |
+|---|---|
+| Feature counts | Passed |
+| Measurement units and calculations | Passed |
+| Coordinate reference system | Passed |
+| Data completeness | Passed with limitations |
+| Research question and interpretation | Passed |
+| External reference verification | Passed |
+
+All six validation checks were successfully completed. No numerical corrections were identified as necessary. Remaining data quality and methodological limitations are documented in the Limitations section.
+
+The results are considered suitable for preliminary geographic grocery store density assessment and exploratory urban retail planning within the defined scope of this project.
 
 ## Key Findings and Interpretation
 
