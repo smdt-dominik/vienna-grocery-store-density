@@ -1,6 +1,6 @@
 # Grocery Store Density and Spatial Distribution in Vienna, Austria
 
-**Project status: Work in progress**
+**Project status: Completed | December 2026**
 
 ## Project Overview
 
@@ -30,6 +30,21 @@ Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 ![Grocery Store Density in Vienna, Austria](Vienna_Grocery_Density_Choropleth.png)
 
 *Figure 2: Geographic density of supermarkets and convenience stores across Vienna's 23 municipal districts, based on 1,457 mapped store locations. December 2026.*
+
+
+## Grocery Store Concentration Heat Map
+
+![Grocery Store Concentration in Vienna, Austria](Vienna_Grocery_Stores_Heatmap.png)
+
+*Figure 3: Relative spatial concentration of supermarkets and convenience stores across Vienna's 23 municipal districts, based on 1,457 mapped store locations and a 750 m smoothing radius. December 2026.*
+
+The heat map complements the district-level choropleth map by revealing local concentrations of grocery stores independently of administrative district averages.
+
+The visualization highlights local clustering patterns that may not be apparent when comparing grocery store density at the district level.
+
+Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0; Stadt Wien – Bezirksgrenzen Wien, CC BY 4.0.
+
+Basemap: [OpenFreeMap Liberty](https://openfreemap.org/), © [OpenMapTiles](https://openmaptiles.org/), © OpenStreetMap contributors.
 
 
 ## Data Sources
@@ -105,6 +120,22 @@ Normalizing store counts by district area enables geographic density comparisons
 - Added a legend, scale bar, geographic north indicator, methodology and source attribution.
 - Exported and visually validated the final map.
 
+### 7. Location-Based Heat Map Visualization
+
+- Used the cleaned dataset of 1,457 grocery store locations.
+- Applied the QGIS Heatmap renderer to visualize local spatial concentrations.
+- Configured a smoothing radius of 750 metres using map units.
+- Applied equal weighting to all grocery store locations.
+- Created a custom Viridis-inspired continuous colour gradient.
+- Used OpenFreeMap Liberty as a simplified geographic background.
+- Reduced basemap opacity and disabled distracting basemap labels.
+- Added municipal district boundaries and official district identifiers.
+- Created a continuous legend representing low to high relative store concentration.
+- Designed and exported an A4 landscape map layout.
+
+The heat map serves as a complementary visualization to the district-level density analysis, revealing local clustering patterns independently of administrative district averages.
+
+
 
 ## Key Findings and Interpretation
 
@@ -138,6 +169,20 @@ The spatial analysis identified substantial differences in grocery store density
 - Outer districts generally exhibit lower grocery store densities.
 - Larger administrative areas containing forests, agricultural land and other non-residential areas may contribute to lower calculated densities.
 
+### Comparison of District Density and Local Store Concentration
+
+The choropleth map and location-based heat map reveal complementary aspects of Vienna's grocery store distribution.
+
+- Neubau (07) has the highest district-level grocery store density, with 27.98 stores/km².
+- Mariahilf (06) follows with 24.74 stores/km².
+- Favoriten (10), despite having a district-level density of only 5.56 stores/km², displays the strongest visible local store concentration in the heat map.
+- Local concentrations are also visible in Brigittenau, Floridsdorf and several inner-city districts.
+- Peripheral districts exhibit more dispersed grocery store distribution patterns.
+
+These findings demonstrate that district-level averages can conceal important local spatial variations.
+
+Combining both visualizations provides a more comprehensive understanding of grocery store distribution and supports more informed preliminary retail location assessments.
+
 ### Recommendation for Urban Planners
 
 Based on geographic grocery store density, Hietzing, Donaustadt, Penzing, Döbling and Liesing are initial candidates for further retail location assessment.
@@ -151,6 +196,7 @@ Further assessment should incorporate population distribution, residential land 
 The project demonstrates how open geospatial data, spatial analysis and cartographic visualization can support preliminary urban retail planning and evidence-based decision-making.
 
 
+
 ## Project Deliverables
 
 - [x] Data acquisition
@@ -161,10 +207,12 @@ The project demonstrates how open geospatial data, spatial analysis and cartogra
 - [x] District density calculation and ranking
 - [x] Choropleth map
 - [x] Integrated horizontal density bar chart
-- [ ] Location-based heat map
+- [x] Location-based heat map
+- [x] Comparative interpretation of both visualizations
 - [x] Final results and interpretation of district density
 - [x] Methodology documentation
 - [x] Analytical limitations and data attribution
+
 
 
 ## Software and Tools
@@ -198,6 +246,17 @@ The project demonstrates how open geospatial data, spatial analysis and cartogra
 - **Interpretation:** Low geographic store density should not be interpreted as evidence of inadequate grocery store accessibility. The project identifies districts for further retail location assessment rather than definitive locations for new grocery stores.
 
 - **Static visualization:** The accompanying horizontal bar chart uses static values derived from the December 2026 spatial analysis and requires manual updating if the underlying dataset changes.
+
+- **Relative heat map intensity:** The heat map represents relative local concentrations of grocery store locations rather than absolute grocery store density per square kilometre.
+
+- **Smoothing radius:** The selected radius of 750 metres influences the appearance, size and intensity of visible concentrations. Different radius settings may produce different spatial patterns.
+
+- **Statistical significance:** The heat map is an exploratory geographic visualization. No statistical hotspot significance testing was performed.
+
+- **Boundary effects:** The analysis includes mapped grocery stores within Vienna's administrative boundaries. Grocery stores outside Vienna are not considered, which may influence the interpretation of concentrations near the city boundary.
+
+- **Accessibility:** Local grocery store concentrations do not directly represent walking distances, travel times, population demand or the accessibility of grocery stores to residents.
+
   
 
 ## Data Licensing
