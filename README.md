@@ -6,13 +6,13 @@
 
 This geospatial portfolio project investigates the geographic density and spatial distribution of grocery stores across Vienna, Austria, using QGIS 3.44.16 and open geospatial data.
 
-The analysis evaluates 1,457 mapped grocery store locations across Vienna's 23 municipal districts through geospatial data preparation, point-in-polygon analysis, area-normalized density calculations and district ranking.
+The analysis evaluates 1,457 mapped grocery store locations across Vienna's 23 municipal districts through geospatial data preparation, point-in-polygon analysis, area-normalised density calculations and district ranking.
 
 A district-level choropleth map and a location-based heat map provide complementary perspectives on geographic density and local store concentration.
 
 The results identify Hietzing, Donaustadt, Penzing, Döbling and Liesing as initial candidates for further retail location assessment.
 
-The project was completed as part of the Next Move Challenge and demonstrates practical competencies in geospatial data management, spatial analysis, cartographic visualization and quality assurance.
+The project was completed as part of the Next Move Challenge and demonstrates practical competencies in geospatial data management, spatial analysis, cartographic visualisation and quality assurance.
 
 ### Operational Definition
 
@@ -26,14 +26,14 @@ Unless otherwise specified, all references to grocery store locations, geographi
 
 | Indicator | Result |
 |---|---:|
-| Grocery store locations analyzed | 1,457 |
-| Municipal districts analyzed | 23 |
+| Grocery store locations analysed | 1,457 |
+| Municipal districts analysed | 23 |
 | Confirmed duplicate records removed | 2 |
 | Districts identified for further assessment | 5 |
 | Final analytical maps | 2 |
 | Primary GIS software | QGIS 3.44.16 |
 
-**Core competencies:** Geospatial data management · Coordinate reference systems · Data cleaning · Point-in-polygon analysis · Spatial aggregation · Density calculation · District ranking · Cartographic visualization · Quality assurance (QA/QC)
+**Core competencies:** Geospatial data management · Coordinate reference systems · Data cleaning · Point-in-polygon analysis · Spatial aggregation · Density calculation · District ranking · Cartographic visualisation · Quality assurance (QA/QC)
 
 **Practical application:** Urban spatial analysis, retail location assessment and geographic decision support.
 
@@ -69,7 +69,7 @@ Basemap: [OpenFreeMap Liberty](https://openfreemap.org/), © [OpenMapTiles](http
 
 - OpenStreetMap data extraction using Overpass Turbo.
 - Vector data import and GeoPackage management.
-- Coordinate reference system harmonization and reprojection.
+- Coordinate reference system harmonisation and reprojection.
 - Geometry validation and duplicate identification.
 - Attribute data management and data quality assessment.
 
@@ -77,16 +77,16 @@ Basemap: [OpenFreeMap Liberty](https://openfreemap.org/), © [OpenMapTiles](http
 
 - Point-in-polygon analysis.
 - Spatial aggregation of point features.
-- Area-normalized density calculations.
+- Area-normalised density calculations.
 - Attribute-based district ranking.
 - Descriptive statistical analysis.
 - Analytical quality assurance and validation.
 - Interpretation of spatial patterns in an urban planning context.
 
-### Cartography and Geographic Visualization
+### Cartography and Geographic Visualisation
 
 - Choropleth mapping using Natural Breaks (Jenks) classification.
-- Location-based heat map visualization.
+- Location-based heat map visualisation.
 - Continuous and classified colour schemes.
 - Cartographic typography and visual hierarchy.
 - Custom HTML/CSS charts within QGIS print layouts.
@@ -170,7 +170,7 @@ Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 ### 2. Data Preparation and Quality Control
 
 - Inspected attribute tables and spatial distribution.
-- Harmonized the coordinate reference systems using EPSG:31256 (MGI / Austria GK East).
+- Harmonised the coordinate reference systems using EPSG:31256 (MGI / Austria GK East).
 - Performed geometry validity checks.
 - Exported the cleaned point dataset as a GeoPackage.
 
@@ -195,7 +195,7 @@ Following data preparation and duplicate removal, the cleaned dataset was stored
 | Measurement unit | Metres |
 | Character encoding | UTF-8 |
 
-The resulting dataset provided the spatial foundation for the subsequent point-in-polygon analysis and location-based heat map visualization.
+The resulting dataset provided the spatial foundation for the subsequent point-in-polygon analysis and location-based heat map visualisation.
 
 #### Geometry Validity Assessment
 
@@ -251,7 +251,7 @@ Grocery store density was calculated by dividing the number of mapped grocery st
 
 The resulting values were stored in the decimal attribute `stores_per_km2` and expressed as grocery stores per square kilometre.
 
-Normalizing store counts by district area enables geographic density comparisons between districts of different sizes.
+Normalising store counts by district area enables geographic density comparisons between districts of different sizes.
 
 Both calculations were subsequently verified for all 23 municipal districts. Detailed verification procedures and numerical results are documented in the [Quality Assurance and Validation Report](VALIDATION.md#3-measurement-units-and-calculation-accuracy).
 
@@ -281,7 +281,7 @@ During subsequent quality assurance, the ranking values were verified against th
 
 The final analytical polygon dataset was exported as a GeoPackage (`vienna_grocery_density.gpkg`).
 
-### 6. Cartographic Visualization
+### 6. Cartographic Visualisation
 
 - Created a choropleth map using grocery stores per square kilometre.
 - Applied Natural Breaks (Jenks) classification with five classes.
@@ -300,7 +300,7 @@ The chart displays municipal district names, proportional density bars and numer
 
 The chart uses static values rather than a dynamic connection to the underlying analytical dataset. Consequently, changes to the source data or density calculations require manual updating of the chart.
 
-### 7. Location-Based Heat Map Visualization
+### 7. Location-Based Heat Map Visualisation
 
 A location-based heat map was produced using the QGIS Heatmap renderer and the cleaned dataset of 1,457 mapped grocery store locations.
 
@@ -318,7 +318,7 @@ A location-based heat map was produced using the QGIS Heatmap renderer and the c
 | Maximum intensity | Automatic |
 | Colour gradient | Custom Viridis-inspired continuous gradient |
 | Rendering quality | Best |
-| Visualization type | Relative spatial concentration |
+| Visualisation type | Relative spatial concentration |
 
 The automatic maximum intensity setting scales the rendered heat map. Consequently, the colour gradient represents relative spatial concentrations rather than an absolute measurement of grocery stores per square kilometre.
 
@@ -355,6 +355,7 @@ The results support the suitability of the analysis for preliminary geographic g
 
 **Detailed validation procedures, calculation expressions, numerical results and documented limitations are available in the [Quality Assurance and Validation Report](VALIDATION.md).**
 
+
 ## Key Findings and Interpretation
 
 The spatial analysis identified substantial differences in grocery store density across Vienna's 23 municipal districts.
@@ -366,7 +367,7 @@ The spatial analysis identified substantial differences in grocery store density
 | Original grocery store features | 1,459 |
 | Confirmed duplicate records removed | 2 |
 | Cleaned grocery store locations | 1,457 |
-| Municipal districts analyzed | 23 |
+| Municipal districts analysed | 23 |
 | Lowest density | 0.85 stores/km² |
 | Highest density | 27.98 stores/km² |
 
@@ -430,7 +431,7 @@ Subsequent assessment should incorporate population distribution, residential la
 
 The analysis identified substantial differences in geographic grocery store density across Vienna's 23 municipal districts.
 
-The combination of district-level density analysis and location-based heat map visualization revealed both broader geographic patterns and local spatial concentrations that may be concealed by administrative district averages.
+The combination of district-level density analysis and location-based heat map visualisation revealed both broader geographic patterns and local spatial concentrations that may be concealed by administrative district averages.
 
 The findings demonstrate the potential of open geospatial data and GIS-based spatial analysis to support preliminary urban retail location assessment.
 
@@ -442,8 +443,8 @@ While further demographic, land-use and accessibility analysis would be required
 | Deliverable | Description |
 |---|---|
 | [Grocery Store Density Map](Vienna_Grocery_Density_Choropleth.png) | District-level choropleth map with an integrated horizontal density bar chart. |
-| [Grocery Store Concentration Heat Map](Vienna_Grocery_Stores_Heatmap.png) | Visualization of relative local grocery store concentrations. |
-| [Preliminary Distribution Map](Vienna_Grocery_Stores_preliminary.png) | Initial visualization of the spatial distribution of grocery store locations. |
+| [Grocery Store Concentration Heat Map](Vienna_Grocery_Stores_Heatmap.png) | Visualisation of relative local grocery store concentrations. |
+| [Preliminary Distribution Map](Vienna_Grocery_Stores_preliminary.png) | Initial visualisation of the spatial distribution of grocery store locations. |
 | [Project Documentation](README.md) | Research question, data sources, reproducible methodology, analytical findings and interpretation. |
 | [Quality Assurance and Validation Report](VALIDATION.md) | Detailed verification of data quality, geometry validity, calculations and analytical results. |
 

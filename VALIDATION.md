@@ -135,7 +135,7 @@ The coordinate reference systems of the cleaned grocery store dataset, municipal
 | Projection method | Transverse Mercator |
 | Measurement unit | Metres |
 
-All analytical layers use a consistent projected coordinate reference system appropriate for the study area and the distance-based visualization parameters.
+All analytical layers use a consistent projected coordinate reference system appropriate for the study area and the distance-based visualisation parameters.
 
 **Validation status: Passed.**
 
