@@ -4,25 +4,22 @@
 
 ## Project Overview
 
-This GIS portfolio project investigates the geographic distribution and density of grocery stores across Vienna, Austria, using QGIS 3.44.16.
+This geospatial portfolio project investigates the geographic density and spatial distribution of grocery stores across Vienna, Austria, using QGIS 3.44.16 and open geospatial data.
 
-The project is part of the Next Move Challenge and demonstrates practical GIS Analyst skills.
+The analysis evaluates 1,457 mapped grocery store locations across Vienna's 23 municipal districts through geospatial data preparation, point-in-polygon analysis, area-normalized density calculations and district ranking.
+
+A district-level choropleth map and a location-based heat map provide complementary perspectives on geographic density and local store concentration.
+
+The results identify Hietzing, Donaustadt, Penzing, Döbling and Liesing as initial candidates for further retail location assessment.
+
+The project was completed as part of the Next Move Challenge and demonstrates practical competencies in geospatial data management, spatial analysis, cartographic visualization and quality assurance.
 
 
 ## Research Question
 
-Which districts in Vienna have the lowest grocery store density per square kilometre, and should therefore be prioritized for further retail location assessment?
+Which municipal districts in Vienna exhibit the lowest geographic grocery store density, and how can these findings inform preliminary retail location assessment?
 
-**Target audience:** Urban planners.
-
-
-## Preliminary Map
-
-![Preliminary grocery store distribution map of Vienna](Vienna_Grocery_Stores_preliminary.png)
-
-*Figure 1: Preliminary spatial distribution of grocery store features across Vienna's 23 municipal districts.*
-
-Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0; Stadt Wien, [Bezirksgrenzen Wien](https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b), CC BY 4.0. Data extracted, transformed and visualized in QGIS.
+**Target audience:** Urban planners and retail location analysts.
 
 
 ## Grocery Store Density Map
@@ -134,6 +131,15 @@ Normalizing store counts by district area enables geographic density comparisons
 - Designed and exported an A4 landscape map layout.
 
 The heat map serves as a complementary visualization to the district-level density analysis, revealing local clustering patterns independently of administrative district averages.
+
+## Preliminary Map
+
+![Preliminary grocery store distribution map of Vienna](Vienna_Grocery_Stores_preliminary.png)
+
+*Figure 1: Preliminary spatial distribution of grocery store features across Vienna's 23 municipal districts.*
+
+Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0; Stadt Wien, [Bezirksgrenzen Wien](https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b), CC BY 4.0. Data extracted, transformed and visualized in QGIS.
+
 
 ## Quality Assurance and Validation
 
@@ -316,17 +322,25 @@ These findings demonstrate that district-level averages can conceal important lo
 
 Combining both visualizations provides a more comprehensive understanding of grocery store distribution and supports more informed preliminary retail location assessments.
 
-### Recommendation for Urban Planners
+### Implications for Urban Retail Planning
 
-Based on geographic grocery store density, Hietzing, Donaustadt, Penzing, Döbling and Liesing are initial candidates for further retail location assessment.
+The geographic grocery store density ranking can serve as a first-stage spatial screening tool for urban retail location assessment.
+
+Hietzing, Donaustadt, Penzing, Döbling and Liesing exhibit the lowest geographic grocery store densities and represent potential candidates for further investigation.
 
 However, low geographic density alone does not establish inadequate grocery store accessibility or unmet retail demand.
 
-Further assessment should incorporate population distribution, residential land use, walking accessibility and existing retail capacity before recommending specific locations for new grocery stores.
+Subsequent assessment should incorporate population distribution, residential land use, pedestrian accessibility and existing retail capacity before identifying potentially underserved areas or recommending new grocery store locations.
 
-### Conclusion
+## Conclusion
 
-The project demonstrates how open geospatial data, spatial analysis and cartographic visualization can support preliminary urban retail planning and evidence-based decision-making.
+The analysis identified substantial differences in geographic grocery store density across Vienna's 23 municipal districts.
+
+The combination of district-level density analysis and location-based heat map visualization revealed both broader geographic patterns and local spatial concentrations that may be concealed by administrative district averages.
+
+The findings demonstrate the potential of open geospatial data and GIS-based spatial analysis to support preliminary urban retail location assessment.
+
+While further demographic, land-use and accessibility analysis would be required to evaluate retail demand, this project establishes a documented and validated foundation for subsequent investigation.
 
 
 
@@ -354,14 +368,37 @@ The project demonstrates how open geospatial data, spatial analysis and cartogra
 - OpenStreetMap
 - Overpass Turbo
 - GitHub
-- ChatGPT for workflow guidance
+- ChatGPT — AI-assisted workflow guidance, troubleshooting and documentation support.
 
 
 ## GIS Skills Demonstrated
 
-1. Create, edit and maintain geospatial data.
-2. Perform spatial analysis.
-3. Produce maps and geographic visualizations.
+### Geospatial Data Management
+
+- OpenStreetMap data extraction using Overpass Turbo.
+- Vector data import and GeoPackage management.
+- Coordinate reference system harmonization and reprojection.
+- Geometry validation and duplicate identification.
+- Attribute data management and data quality assessment.
+
+### Spatial Analysis
+
+- Point-in-polygon analysis.
+- Spatial aggregation of point features.
+- Area-normalized density calculations.
+- Attribute-based district ranking.
+- Descriptive statistical analysis.
+- Analytical quality assurance and validation.
+- Interpretation of spatial patterns in an urban planning context.
+
+### Cartography and Geographic Visualization
+
+- Choropleth mapping using Natural Breaks (Jenks) classification.
+- Location-based heat map visualization.
+- Continuous and classified colour schemes.
+- Cartographic typography and visual hierarchy.
+- Custom HTML/CSS charts within QGIS print layouts.
+- Map layout design, source attribution and publication.
 
 
 ## Limitations
