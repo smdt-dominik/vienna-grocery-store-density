@@ -353,8 +353,7 @@ No numerical corrections or geometry repairs were required as a result of the va
 
 The results support the suitability of the analysis for preliminary geographic grocery store density assessment. However, real-world dataset completeness, positional accuracy and grocery store accessibility were not independently established.
 
-**Detailed validation procedures, calculation expressions, numerical results and documented limitations are available in the [Quality Assurance and Validation Report](VALIDATION.md).**<img width="1728" height="1117" alt="image" src="https://github.com/user-attachments/assets/ab3aa745-9a31-49c5-8de6-fcfd67762f00" />
-
+**Detailed validation procedures, calculation expressions, numerical results and documented limitations are available in the [Quality Assurance and Validation Report](VALIDATION.md).**
 
 ## Key Findings and Interpretation
 
