@@ -103,15 +103,20 @@ The analysis is based on two openly available geospatial datasets covering the a
 
 ### Temporal Reference
 
-- Grocery store data extraction: December 10, 2026.
+- Grocery store data extraction: December 9, 2026.
+- Municipal district boundary data acquisition: December 9, 2026.
 - Municipal district boundary feature timestamp: November 26, 2026.
-- Analysis period: December 2026.
+- Data preparation and spatial analysis: December 10, 2026.
+- Initial quality assurance: December 11, 2026.
+- Supplementary geometry validation: December 14, 2026.
+
 
 ### Source Links
 
 - [OpenStreetMap](https://www.openstreetmap.org/)
 - [Overpass Turbo](https://overpass-turbo.eu/)
 - [Stadt Wien — Bezirksgrenzen Wien](https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b)
+- [Stadt Wien — Direct WFS Data Download (GeoJSON, EPSG:31256)](https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:BEZIRKSGRENZEOGD&srsName=EPSG:31256&outputFormat=json)
 
 The original grocery store dataset was reduced from 1,459 to 1,457 features following the identification and removal of two confirmed duplicate records. All 23 municipal district features were retained throughout the analytical workflow.
 ## Methodology
@@ -194,20 +199,9 @@ The resulting dataset provided the spatial foundation for the subsequent point-i
 
 #### Geometry Validity Assessment
 
-A supplementary geometry validity assessment was conducted on December 14, 2026, using the QGIS Check Validity algorithm with the GEOS 3.14.1 validation engine.
+Geometry validity checks were performed using the QGIS Check Validity algorithm. Supplementary validation conducted on December 14, 2026, using GEOS 3.14.1 confirmed that all tested geometries across the three datasets were structurally valid, with no reported geometry errors.
 
-All three datasets were assessed, with ring self-intersections not ignored.
-
-| Dataset | Geometry type | Valid features | Invalid features | Reported errors |
-|---|---|---:|---:|---:|
-| Cleaned grocery store locations | Point | 1,457 | 0 | 0 |
-| Original municipal district boundaries | Polygon | 23 | 0 | 0 |
-| Final analytical density dataset | Polygon | 23 | 0 | 0 |
-| **Total** | | **1,503** | **0** | **0** |
-
-All tested geometries passed the validity assessment. No geometry repairs were required as a result of this supplementary validation.
-
-Geometry validity establishes the structural validity of individual features but does not independently verify positional accuracy, real-world data completeness or topological consistency between neighbouring district polygons.
+Detailed validation parameters, feature counts and methodological limitations are documented in the [Quality Assurance and Validation Report](VALIDATION.md#5-geometry-validity-assessment).
 
 #### Duplicate Identification and Removal
 
@@ -235,15 +229,31 @@ This approach minimised the risk of incorrectly removing legitimate grocery stor
 
 ### 4. Density Calculation
 
-Converted the existing district area attribute from square metres to square kilometres:
+Grocery store density was calculated using the QGIS Field Calculator in two stages.
 
-`area_km2 = FLAECHE / 1000000.0`
+#### Area Conversion
 
-Calculated grocery store density for each district:
+The official municipal district area attribute, `FLAECHE`, was converted from square metres to square kilometres using the following QGIS expression:
 
-`stores_per_km2 = NUMPOINTS / area_km2`
+```text
+"FLAECHE" / 1000000.0
+```
+
+The resulting values were stored in the decimal attribute `area_km2`.
+
+#### Grocery Store Density
+
+Grocery store density was calculated by dividing the number of mapped grocery store locations within each district by its total administrative area:
+
+```text
+"NUMPOINTS" / "area_km2"
+```
+
+The resulting values were stored in the decimal attribute `stores_per_km2` and expressed as grocery stores per square kilometre.
 
 Normalizing store counts by district area enables geographic density comparisons between districts of different sizes.
+
+Both calculations were subsequently verified for all 23 municipal districts. Detailed verification procedures and numerical results are documented in the [Quality Assurance and Validation Report](VALIDATION.md#3-measurement-units-and-calculation-accuracy).
 
 ### 5. District Ranking
 
@@ -322,128 +332,29 @@ The automatic maximum intensity setting scales the rendered heat map. Consequent
 - Added a scale bar, north indicator, methodology and source attribution.
 - Designed and exported an A4 landscape map layout.
 
-
-
 ## Quality Assurance and Validation
 
-A systematic quality assurance process was conducted on December 11, 2026, to verify the consistency, accuracy and reliability of the spatial analysis. All checks were performed using QGIS 3.44.16.
+A systematic quality assurance process was conducted on December 11 and 14, 2026, using QGIS 3.44.16 to assess the internal consistency, calculation accuracy and geometry validity of the spatial analysis.
 
-### 1. Feature Count Verification
+| Validation criterion | Result | Status |
+|---|---|---|
+| Feature count consistency | 1,457 input and aggregated output features | Passed |
+| District completeness | All 23 districts retained | Passed |
+| Area conversion accuracy | Maximum difference below 0.5 m² | Passed |
+| Density calculation accuracy | Maximum difference below 0.0000005 stores/km² | Passed |
+| Coordinate reference system | Consistent EPSG:31256 | Passed |
+| Geometry validity | 100% of tested geometries valid | Passed |
+| Essential analytical attributes | No missing values | Passed |
+| District ranking | 23 unique and correctly ordered ranks | Passed |
+| External area verification | Agreement with official area at one decimal place | Passed |
+| Descriptive attribute completeness | Missing names and street addresses | Passed with limitations |
 
-- Cleaned grocery store dataset: 1,457 point features.
-- Original municipal district boundaries: 23 polygon features.
-- Final analytical dataset: 23 polygon features.
-- Aggregated grocery store count across all districts: 1,457.
-- Difference between input and aggregated output counts: 0.
+No numerical corrections or geometry repairs were required as a result of the validation checks.
 
-The input and output counts are consistent, with all municipal districts retained throughout the analytical workflow.
+The results support the suitability of the analysis for preliminary geographic grocery store density assessment. However, real-world dataset completeness, positional accuracy and grocery store accessibility were not independently established.
 
-**Validation status: Passed.**
+**Detailed validation procedures, calculation expressions, numerical results and documented limitations are available in the [Quality Assurance and Validation Report](VALIDATION.md).**<img width="1728" height="1117" alt="image" src="https://github.com/user-attachments/assets/ab3aa745-9a31-49c5-8de6-fcfd67762f00" />
 
-### 2. Measurement Units and Calculation Accuracy
-
-The area conversion and grocery store density calculations were independently recalculated and compared with the stored analytical values for all 23 municipal districts.
-
-- District area: square kilometres (km²).
-- Grocery store density: stores per square kilometre (stores/km²).
-- Heat map smoothing radius: 750 metres.
-- Maximum absolute area conversion difference: less than 0.5 m² per district.
-- Maximum absolute density calculation difference: less than 0.0000005 stores/km².
-
-The observed differences are consistent with numerical rounding and do not meaningfully affect the analytical results or district rankings.
-
-**Validation status: Passed.**
-
-### 3. Coordinate Reference System
-
-The coordinate reference systems of the cleaned grocery store dataset, municipal district boundaries, final analytical dataset and QGIS project were individually verified.
-
-- Coordinate reference system: MGI / Austria GK East.
-- EPSG code: 31256.
-- Projection method: Transverse Mercator.
-- Measurement unit: metres.
-
-All analytical layers use a consistent projected coordinate reference system appropriate for the study area.
-
-**Validation status: Passed.**
-
-### 4. Data Completeness
-
-The completeness of essential analytical fields and selected descriptive attributes was assessed using the QGIS statistical summary tool.
-
-| Attribute | Missing values | Completeness |
-|---|---:|---:|
-| Store classification | 0 | 100% |
-| Store name | 14 | 99.04% |
-| Street name | 539 | 63.01% |
-| District store count | 0 | 100% |
-| District area | 0 | 100% |
-| Grocery store density | 0 | 100% |
-| District ranking | 0 | 100% |
-
-All 1,457 grocery store features belong to one of the two intended OpenStreetMap classifications: `shop=supermarket` or `shop=convenience`.
-
-Missing descriptive attributes do not directly prevent coordinate-based spatial analysis. However, they may restrict address-based verification and duplicate identification.
-
-A brief visual inspection supported by local knowledge revealed no obvious missing grocery store locations. Nevertheless, complete real-world coverage of the OpenStreetMap dataset cannot be guaranteed.
-
-**Validation status: Passed with documented limitations.**
-
-### 5. Analytical Results and Research Question
-
-The final district rankings were verified against the calculated grocery store density values. All 23 districts have unique and correctly ordered ranking values.
-
-The five districts with the lowest geographic grocery store density are:
-
-| Rank | Municipal district | Stores/km² |
-|---:|---|---:|
-| 1 | Hietzing | 0.85 |
-| 2 | Donaustadt | 1.21 |
-| 3 | Penzing | 1.66 |
-| 4 | Döbling | 1.76 |
-| 5 | Liesing | 1.87 |
-
-The results answer the research question and provide a basis for identifying districts requiring further retail location assessment.
-
-The interpretation explicitly acknowledges that geographic grocery store density alone does not establish inadequate accessibility or unmet retail demand.
-
-**Validation status: Passed.**
-
-### 6. External Reference Verification
-
-The total calculated administrative area of Vienna was compared with the official statistics published by the City of Vienna.
-
-| Indicator | Result |
-|---|---:|
-| Calculated area | 414.871 km² |
-| Official published area | 414.9 km² |
-| Absolute difference | 0.029 km² |
-| Relative difference | 0.007% |
-
-The calculated area matches the official published figure when rounded to one decimal place.
-
-This comparison supports the accuracy of the aggregated area values and measurement units. It does not independently verify the completeness or accuracy of the grocery store dataset.
-
-**Reference:** [City of Vienna — Statistics](https://www.wien.gv.at/en/administration/statistics)
-
-Accessed: December 11, 2026.
-
-**Validation status: Passed.**
-
-### Quality Assurance Summary
-
-| Validation check | Status |
-|---|---|
-| Feature counts | Passed |
-| Measurement units and calculations | Passed |
-| Coordinate reference system | Passed |
-| Data completeness | Passed with limitations |
-| Research question and interpretation | Passed |
-| External reference verification | Passed |
-
-All six validation checks were successfully completed. No numerical corrections were identified as necessary. Remaining data quality and methodological limitations are documented in the Limitations section.
-
-The results are considered suitable for preliminary geographic grocery store density assessment and exploratory urban retail planning within the defined scope of this project.
 
 ## Key Findings and Interpretation
 
@@ -493,17 +404,18 @@ This interpretation is based on visual observation and local knowledge rather th
 
 ### Comparison of District Density and Local Store Concentration
 
-The choropleth map and location-based heat map reveal complementary aspects of Vienna's grocery store distribution.
+The district-level choropleth map and location-based heat map reveal different spatial characteristics of Vienna's grocery store distribution.
 
-- Neubau (07) has the highest district-level grocery store density, with 27.98 stores/km².
-- Mariahilf (06) follows with 24.74 stores/km².
-- Favoriten (10), despite having a district-level density of only 5.56 stores/km², displays the strongest visible local store concentration in the heat map.
-- Local concentrations are also visible in Brigittenau, Floridsdorf and several inner-city districts.
-- Peripheral districts exhibit more dispersed grocery store distribution patterns.
+- Neubau (07) exhibits the highest geographic grocery store density, with 27.98 stores/km², followed by Mariahilf (06) with 24.74 stores/km².
+- Under the selected heat map parameters, Favoriten (10) exhibits the strongest visually apparent local concentration of mapped grocery store locations despite its comparatively low district-level density of 5.56 stores/km².
+- Additional local concentrations are visible in Brigittenau, Floridsdorf and several inner-city districts.
+- Peripheral districts generally exhibit more dispersed grocery store distribution patterns.
 
-These findings demonstrate that district-level averages can conceal important local spatial variations.
+The contrast between Favoriten and Neubau illustrates how district-level averages can conceal substantial local spatial variation.
 
-Combining both visualizations provides a more comprehensive understanding of grocery store distribution and supports more informed preliminary retail location assessments.
+These observations demonstrate the importance of considering both the geographic scale and the spatial aggregation method when interpreting retail distribution patterns.
+
+The heat map findings represent exploratory visual observations rather than statistically significant spatial hotspots.
 
 ### Implications for Urban Retail Planning
 
@@ -526,22 +438,15 @@ The findings demonstrate the potential of open geospatial data and GIS-based spa
 While further demographic, land-use and accessibility analysis would be required to evaluate retail demand, this project establishes a documented and validated foundation for subsequent investigation.
 
 
-
 ## Project Deliverables
 
-- [x] Data acquisition
-- [x] Data import into QGIS
-- [x] Preliminary grocery store distribution map
-- [x] Data quality checks and duplicate removal
-- [x] Spatial analysis
-- [x] District density calculation and ranking
-- [x] Choropleth map
-- [x] Integrated horizontal density bar chart
-- [x] Location-based heat map
-- [x] Comparative interpretation of both visualizations
-- [x] Final results and interpretation of district density
-- [x] Methodology documentation
-- [x] Analytical limitations and data attribution
+| Deliverable | Description |
+|---|---|
+| [Grocery Store Density Map](Vienna_Grocery_Density_Choropleth.png) | District-level choropleth map with an integrated horizontal density bar chart. |
+| [Grocery Store Concentration Heat Map](Vienna_Grocery_Stores_Heatmap.png) | Visualization of relative local grocery store concentrations. |
+| [Preliminary Distribution Map](Vienna_Grocery_Stores_preliminary.png) | Initial visualization of the spatial distribution of grocery store locations. |
+| [Project Documentation](README.md) | Research question, data sources, reproducible methodology, analytical findings and interpretation. |
+| [Quality Assurance and Validation Report](VALIDATION.md) | Detailed verification of data quality, geometry validity, calculations and analytical results. |
 
 
 
@@ -558,29 +463,23 @@ While further demographic, land-use and accessibility analysis would be required
 
 ## Limitations
 
-- **Dataset completeness:** The analysis relies on OpenStreetMap data, which may contain missing, outdated or incorrectly classified store locations.
+- **Data quality and completeness:** The analysis relies on OpenStreetMap data, which may contain missing, outdated, duplicated or incorrectly classified grocery store locations. Although data cleaning and quality assurance were performed, complete real-world coverage and positional accuracy were not independently verified.
 
-- **Data quality:** The original dataset contained 1,459 grocery store features. Two confirmed duplicates were removed following attribute comparison, spatial verification and local knowledge, resulting in 1,457 features. Undetected duplicates may remain.
+- **Store classification and weighting:** The analysis is restricted to the two OpenStreetMap classifications specified in the operational definition. All grocery store locations are weighted equally, regardless of store size, product variety, opening hours or customer capacity.
 
-- **Store classification:** The analysis includes supermarkets (`shop=supermarket`) and convenience stores (`shop=convenience`). Other food retailers, such as bakeries, butcher shops and greengrocers, are excluded unless tagged within one of the included categories.
+- **Representative point locations:** OpenStreetMap ways and relations were represented using the centres of their bounding boxes. These coordinates may differ from actual store entrances or building centroids, potentially affecting spatial assignments near municipal district boundaries.
 
-- **Equal weighting:** All grocery store locations are weighted equally, regardless of store size, product variety, opening hours or customer capacity.
+- **Geographic aggregation and accessibility:** Grocery store density is calculated using the total administrative area of each municipal district. Population distribution, residential land use, pedestrian accessibility and consumer demand are not incorporated. Large non-residential areas may therefore influence district-level density values.
 
-- **Geographic density:** Grocery store density is calculated using the total administrative area of each municipal district. The analysis does not account for population distribution, residential land use or walking accessibility. Large areas of forest, agricultural land and other non-residential land can influence the calculated density.
+- **Heat map interpretation:** The heat map represents relative local store concentration rather than absolute grocery store density. Its appearance depends on the selected 750-metre smoothing radius, automatic maximum intensity and rendering configuration. Direct comparisons with differently configured heat maps may be misleading. No statistical hotspot significance testing was performed.
 
-- **Interpretation:** Low geographic store density should not be interpreted as evidence of inadequate grocery store accessibility. The project identifies districts for further retail location assessment rather than definitive locations for new grocery stores.
+- **Administrative boundary effects:** Grocery stores located outside Vienna's administrative boundaries are excluded. This may influence the interpretation of grocery store distribution and accessibility near the city boundary.
 
-- **Static visualization:** The accompanying horizontal bar chart uses static values derived from the December 2026 spatial analysis and requires manual updating if the underlying dataset changes.
+### Scope of Application
 
-- **Relative heat map intensity:** The heat map represents relative local concentrations of grocery store locations rather than absolute grocery store density per square kilometre.
+The results are intended as a preliminary spatial screening tool for further retail location assessment. Low geographic grocery store density should not be interpreted as direct evidence of inadequate accessibility, unmet retail demand or the commercial viability of new grocery store locations.
 
-- **Smoothing radius:** The selected radius of 750 metres influences the appearance, size and intensity of visible concentrations. Different radius settings may produce different spatial patterns.
-
-- **Statistical significance:** The heat map is an exploratory geographic visualization. No statistical hotspot significance testing was performed.
-
-- **Boundary effects:** The analysis includes mapped grocery stores within Vienna's administrative boundaries. Grocery stores outside Vienna are not considered, which may influence the interpretation of concentrations near the city boundary.
-
-- **Accessibility:** Local grocery store concentrations do not directly represent walking distances, travel times, population demand or the accessibility of grocery stores to residents.
+Further demographic, land-use, accessibility and retail capacity analysis would be necessary to support specific location recommendations.
 
   
 
