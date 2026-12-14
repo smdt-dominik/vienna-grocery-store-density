@@ -44,7 +44,7 @@ Matching aggregate counts supports the consistency of the spatial aggregation bu
 
 ## 3. Measurement Units and Calculation Accuracy
 
-The area conversion and grocery store density calculations were independently recalculated and compared with the stored analytical values for all 23 municipal districts.
+The area conversion and grocery store density calculations were recalculated and compared with the stored analytical values for all 23 municipal districts.
 
 ### 3.1 Area Conversion
 
