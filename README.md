@@ -2,6 +2,8 @@
 
 **Project status: Completed | December 2026**
 
+**Key Finding:** Geographic grocery store density varies substantially across Vienna's 23 municipal districts, ranging from 0.85 stores/km² in Hietzing to 27.98 stores/km² in Neubau, with Hietzing, Donaustadt, Penzing, Döbling and Liesing exhibiting the lowest densities.
+
 ## Project Overview
 
 This geospatial portfolio project investigates the geographic density and spatial distribution of grocery stores across Vienna, Austria, using QGIS 3.44.16 and open geospatial data.
