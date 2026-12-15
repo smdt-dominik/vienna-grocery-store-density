@@ -39,7 +39,7 @@ Unless otherwise specified, all references to grocery store locations, geographi
 
 ## Research Question
 
-Which municipal districts in Vienna exhibit the lowest geographic grocery store density, and how can these findings inform preliminary retail location assessment?
+How does geographic grocery store density vary across Vienna's municipal districts, and which districts exhibit the lowest densities?
 
 **Target audience:** Urban planners and retail location analysts.
 
